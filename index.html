@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial City Builder — Kenney Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading-screen">
+  <div class="loader">
+    <div class="spinner"></div>
+    <div id="loading-progress">0%</div>
+    <div id="loading-status">Loading assets...</div>
+  </div>
+</div>
+
+<div id="canvas-container"></div>
+
+<div class="ui-layer">
+  <!-- Top bar -->
+  <header class="top-bar">
+    <div class="app-title">
+      <h1>Industrial City</h1>
+      <span class="subtitle">Builder</span>
+    </div>
+    <div class="counters" id="counters">
+      <span class="counter"><span class="counter-value" id="counter-buildings">0</span> Buildings</span>
+      <span class="counter"><span class="counter-value" id="counter-height">0</span> Max Height</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)">↩</button>
+      <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Y)">↪</button>
+      <button class="icon-btn" id="btn-save" title="Save to localStorage">💾</button>
+      <button class="icon-btn" id="btn-load" title="Load from localStorage">📂</button>
+      <button class="icon-btn" id="btn-export" title="Export JSON">⬇</button>
+      <button class="icon-btn" id="btn-clear" title="Clear city">🗑</button>
+      <button class="icon-btn" id="btn-daynight" title="Day / Night Toggle">☀</button>
+      <button class="icon-btn" id="btn-help" title="Help (H)">?</button>
+    </div>
+  </header>
+
+  <!-- Bottom dock -->
+  <div class="dock" id="dock">
+    <div class="dock-categories" id="dock-categories"></div>
+    <div class="dock-scroll">
+      <div class="dock-items" id="dock-items"></div>
+    </div>
+  </div>
+
+  <!-- Tool indicator -->
+  <div class="tool-bar" id="tool-bar">
+    <span class="tool-label">Tool: <span id="tool-name">Place</span></span>
+    <span class="tool-hints" id="tool-hints">Click to place • R rotate • Right-click delete</span>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="help-overlay" class="help-overlay">
+    <div class="help-panel">
+      <h2>Controls</h2>
+      <div class="help-section">
+        <h3>Placement</h3>
+        <div class="help-row"><kbd>1-9 / Click card</kbd><span>Select building</span></div>
+        <div class="help-row"><kbd>Click</kbd><span>Place on grid</span></div>
+        <div class="help-row"><kbd>R</kbd><span>Rotate 90°</span></div>
+        <div class="help-row"><kbd>Right-click</kbd><span>Delete building</span></div>
+        <div class="help-row"><kbd>Esc</kbd><span>Cancel placement</span></div>
+      </div>
+      <div class="help-section">
+        <h3>Camera</h3>
+        <div class="help-row"><kbd>Scroll</kbd><span>Zoom</span></div>
+        <div class="help-row"><kbd>Right-drag</kbd><span>Pan</span></div>
+        <div class="help-row"><kbd>Q / E</kbd><span>Rotate view 90°</span></div>
+      </div>
+      <div class="help-section">
+        <h3>Shortcuts</h3>
+        <div class="help-row"><kbd>Ctrl+Z</kbd><span>Undo</span></div>
+        <div class="help-row"><kbd>Ctrl+Y</kbd><span>Redo</span></div>
+        <div class="help-row"><kbd>H</kbd><span>Toggle help</span></div>
+        <div class="help-row"><kbd>D</kbd><span>Toggle Day/Night</span></div>
+      </div>
+      <button class="btn-close-help" id="btn-close-help">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
